@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image to Wikipedia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Linux+Libertine:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="wiki-page-container">
+        <div id="wiki-sidebar">
+            <div class="logo-container">
+                <img src="wikipedia-logo.png" alt="Wikipedia Logo">
+            </div>
+            <ul>
+                <li><a href="#" id="main-page-link">Main page</a></li>
+                <li><a href="#" id="contents-link">Contents</a></li>
+                <li><a href="#" class="demo-link">Featured content</a></li>
+                <li><a href="#" class="demo-link">Current events</a></li>
+                <li><a href="#" id="random-article-link">Random article</a></li>
+                <li><a href="#" id="community-articles-link">Community articles</a></li>
+                <li><a href="#" class="demo-link">About Wikipedia</a></li>
+                <li><a href="#" class="demo-link">Contact us</a></li>
+                <li><a href="https://donate.wikimedia.org" target="_blank" rel="noopener noreferrer">Donate</a></li>
+            </ul>
+        </div>
+        <div id="wiki-body-wrapper">
+            <header id="wiki-header-tabs">
+                <ul>
+                    <li class="selected"><a href="#">Article</a></li>
+                    <li><a href="#" class="demo-link">Talk</a></li>
+                </ul>
+                <ul>
+                    <li class="selected" id="read-tab-li"><a href="#" id="read-tab">Read</a></li>
+                    <li id="edit-tab-li"><a href="#" id="edit-tab">Edit</a></li>
+                    <li><a href="#" class="demo-link">View history</a></li>
+                    <li id="save-article-li" class="hidden"><a href="#" id="save-article-btn">Share with Community</a></li>
+                </ul>
+            </header>
+            <div id="app-container">
+                <header class="app-header">
+                    <h1>AI Image to Wikipedia</h1>
+                    <p>Upload an image and watch AI generate a fictional Wikipedia article about it!</p>
+                </header>
+
+                <main>
+                    <div id="upload-section">
+                        <label for="image-upload" id="upload-label">
+                            <img src="upload-placeholder.png" alt="Upload placeholder" id="preview-img">
+                            <span>Click to select an image</span>
+                        </label>
+                        <input type="file" id="image-upload" accept="image/*" hidden>
+                        <div id="user-inputs">
+                            <select id="language-select">
+                                <option value="en">English</option>
+                                <option value="pt">Português (BR)</option>
+                                <option value="es">Español</option>
+                            </select>
+                            <input type="text" id="wiki-title-input" placeholder="Enter custom wiki page name (optional)">
+                            <input type="text" id="reference-link-input" placeholder="Enter a reference link (optional)">
+                        </div>
+                        <button id="generate-btn" disabled>Generate Wiki Article</button>
+                    </div>
+
+                    <div id="loading-indicator" class="hidden">
+                        <div class="spinner"></div>
+                        <p>Generating your wiki... this may take a moment.</p>
+                        <p id="loading-status">Analyzing your image...</p>
+                    </div>
+
+                    <article id="wiki-content" class="hidden"></article>
+                </main>
+
+                <footer id="app-footer" class="hidden">
+                    <div class="special-thanks-card">
+                        <div class="card-header">
+                            <iconify-icon icon="mdi:shield-star" width="24" height="24"></iconify-icon>
+                            <span>Top Donator</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-info">
+                                <img src="https://images.websim.com/avatar/Not_Firey" alt="Avatar for Not_Firey" class="avatar">
+                                <div class="user-details">
+                                    <a href="https://websim.com/@Not_Firey" target="_blank" rel="noopener noreferrer" class="username-link">@Not_Firey</a>
+                                    <span class="profile-access-note">Profile access may be required to view.</span>
+                                </div>
+                            </div>
+                            <p class="thanks-message">A special thank you to our top supporter on Websim! Your generosity helps keep projects like this alive. Mad respect!</p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <div id="community-section" class="hidden">
+                <header class="app-header">
+                    <h1>Community Articles</h1>
+                    <p>Articles saved by you and other users. Click an article to read it.</p>
+                </header>
+                <div id="community-articles-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-toast" class="hidden"></div>
+    
+    <div id="music-control">
+        <iconify-icon icon="ic:round-music-note" width="24" height="24"></iconify-icon>
+    </div>
+    <audio id="background-music" loop src="/Spongebob Music - Background Music (HD).mp3"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "./dom.js": "./dom.js",
+          "./ui.js": "./ui.js",
+          "./api.js": "./api.js",
+          "./article.js": "./article.js",
+          "./audio.js": "./audio.js",
+          "./storage.js": "./storage.js"
+        }
+      }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
